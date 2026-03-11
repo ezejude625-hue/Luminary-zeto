@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luminary — Work Smarter, Grow Faster</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- ══ NAVIGATION ══ -->
+    <nav id="mainNav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">
+                    <span class="material-icons">bolt</span>
+                </div>
+                <div>
+                    Lumin<span class="logo-teal">ary</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-ghost btn-sm">
+                    <span class="material-icons">login</span> Log In
+                </a>
+                <a href="signup.html" class="btn btn-primary btn-sm">
+                    <span class="material-icons">rocket_launch</span> Get Started Free
+                </a>
+            </div>
+
+            <!-- Hamburger -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <ul class="mobile-nav-links">
+            <li><a href="#features" class="mob-link"><span class="material-icons">widgets</span>Features</a></li>
+            <li><a href="#how" class="mob-link"><span class="material-icons">view_timeline</span>How It Works</a></li>
+            <li><a href="#testimonials" class="mob-link"><span class="material-icons">star_rate</span>Reviews</a></li>
+            <li><a href="#pricing" class="mob-link"><span class="material-icons">sell</span>Pricing</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="login.html" class="btn btn-ghost">
+                <span class="material-icons">login</span> Log In
+            </a>
+            <a href="signup.html" class="btn btn-primary">
+                <span class="material-icons">rocket_launch</span> Get Started Free
+            </a>
+        </div>
+    </div>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        &nbsp;Rated 4.9/5 by 12,000+ teams
+                    </div>
+                    <h1>Work smarter.<br />Grow <span class="highlight">faster.</span></h1>
+                    <p class="hero-desc">
+                        Luminary gives your team one powerful platform to plan, collaborate, and track the work that
+                        drives real results — without the noise.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="signup.html" class="btn btn-primary btn-lg">
+                            <span class="material-icons">rocket_launch</span> Start Free — No Card Needed
+                        </a>
+                        <a href="#how" class="btn btn-outline btn-lg">
+                            <span class="material-icons">play_circle</span> See How It Works
+                        </a>
+                    </div>
+                    <div class="social-proof">
+                        <div class="av-stack">
+                            <div class="av">JK</div>
+                            <div class="av av2">AM</div>
+                            <div class="av av3">TP</div>
+                            <div class="av">+</div>
+                        </div>
+                        <span>Join <strong>40,000+</strong> teams already using Luminary</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="chip chip1">
+                        <div class="chip-icon">
+                            <span class="material-icons">trending_up</span>
+                            <span class="clabel">Weekly Revenue</span>
+                        </div>
+                        <div class="cval">$48,290</div>
+                        <div class="csub">
+                            <span class="material-icons">arrow_upward</span> 18% vs last week
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-head">
+                            <span class="dash-title">Performance Overview</span>
+                            <span class="live-dot">Live</span>
+                        </div>
+                        <div class="dash-body">
+                            <div class="m-row">
+                                <div class="mbox">
+                                    <div class="ml">Revenue</div>
+                                    <div class="mv">$182k</div>
+                                    <div class="md up">
+                                        <span class="material-icons">arrow_upward</span> 24%
+                                    </div>
+                                </div>
+                                <div class="mbox">
+                                    <div class="ml">Users</div>
+                                    <div class="mv">12.8k</div>
+                                    <div class="md up">
+                                        <span class="material-icons">arrow_upward</span> 11%
+                                    </div>
+                                </div>
+                                <div class="mbox">
+                                    <div class="ml">Churn</div>
+                                    <div class="mv">1.2%</div>
+                                    <div class="md dn">
+                                        <span class="material-icons">arrow_downward</span> 0.4%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart">
+                                <div class="cb" style="height:38%"></div>
+                                <div class="cb cm" style="height:55%"></div>
+                                <div class="cb" style="height:46%"></div>
+                                <div class="cb cm" style="height:70%"></div>
+                                <div class="cb" style="height:60%"></div>
+                                <div class="cb ch" style="height:86%"></div>
+                                <div class="cb ch" style="height:100%"></div>
+                            </div>
+                            <div class="acts">
+                                <div class="act">
+                                    <span class="material-icons" style="color:var(--teal)">person_add</span>
+                                    <span class="atxt">New client onboarded — Forma Labs</span>
+                                    <span class="atime">2m ago</span>
+                                </div>
+                                <div class="act">
+                                    <span class="material-icons" style="color:var(--teal-dark)">task_alt</span>
+                                    <span class="atxt">Sprint goal reached — Q4 Dashboard</span>
+                                    <span class="atime">1h ago</span>
+                                </div>
+                                <div class="act">
+                                    <span class="material-icons" style="color:#f59e0b">schedule</span>
+                                    <span class="atxt">Report scheduled for Monday 9am</span>
+                                    <span class="atime">3h ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chip chip2">
+                        <div class="chip-icon">
+                            <span class="material-icons">check_circle</span>
+                            <span class="clabel">Task Completion</span>
+                        </div>
+                        <div class="cval">94.7%</div>
+                        <div class="csub">
+                            <span class="material-icons">arrow_upward</span> Above target
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ LOGOS ══ -->
+    <div class="logos">
+        <div class="container">
+            <div class="logos-in">
+                <span class="logos-label">Trusted by</span>
+                <div class="logos-list">
+                    <span class="logo-co">Forma Labs</span>
+                    <span class="logo-co">Vanta Health</span>
+                    <span class="logo-co">Meridian</span>
+                    <span class="logo-co">Orbis Tech</span>
+                    <span class="logo-co">ClearPath</span>
+                    <span class="logo-co">Northstar</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ STATS ══ -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid reveal">
+                <div class="scard">
+                    <span class="material-icons">groups</span>
+                    <div class="snum"><span class="sc">40</span>k+</div>
+                    <div class="sdesc">Active teams across 180+ countries</div>
+                </div>
+                <div class="scard">
+                    <span class="material-icons">verified</span>
+                    <div class="snum"><span class="sc">99.9</span>%</div>
+                    <div class="sdesc">Guaranteed uptime SLA every month</div>
+                </div>
+                <div class="scard">
+                    <span class="material-icons">speed</span>
+                    <div class="snum"><span class="sc">3×</span></div>
+                    <div class="sdesc">Faster delivery reported by customers</div>
+                </div>
+                <div class="scard">
+                    <span class="material-icons">star_rate</span>
+                    <div class="snum"><span class="sc">4.9</span></div>
+                    <div class="sdesc">Average rating across all platforms</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FEATURES ══ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-hd reveal">
+                <div class="tag"><span class="material-icons">widgets</span> Features</div>
+                <h2>Everything your team needs,<br />nothing it doesn't</h2>
+                <p class="section-sub">Purpose-built tools that integrate seamlessly and surface what matters — so your
+                    team spends less time managing and more time doing.</p>
+            </div>
+            <div class="feat-grid">
+                <div class="feat-card reveal">
+                    <div class="ficon"><span class="material-icons">auto_awesome</span></div>
+                    <h3>Smart Workflows</h3>
+                    <p>Automate repetitive tasks with intelligent rules. Define once, run forever — your team stays
+                        focused on high-value work.</p>
+                </div>
+                <div class="feat-card reveal" style="transition-delay:.08s">
+                    <div class="ficon"><span class="material-icons">group_work</span></div>
+                    <h3>Real-Time Collaboration</h3>
+                    <p>Live cursors, instant comments, and shared workspaces that eliminate back-and-forth and keep
+                        everyone aligned.</p>
+                </div>
+                <div class="feat-card reveal" style="transition-delay:.16s">
+                    <div class="ficon"><span class="material-icons">insert_chart</span></div>
+                    <h3>Precision Analytics</h3>
+                    <p>Turn raw data into clear decisions. Beautiful dashboards that show you exactly where to focus —
+                        zero setup required.</p>
+                </div>
+                <div class="feat-card reveal" style="transition-delay:.24s">
+                    <div class="ficon"><span class="material-icons">security</span></div>
+                    <h3>Enterprise Security</h3>
+                    <p>SOC 2 Type II certified. End-to-end encryption, SSO, granular permissions, and audit logs —
+                        security that scales with you.</p>
+                </div>
+                <div class="feat-card reveal" style="transition-delay:.32s">
+                    <div class="ficon"><span class="material-icons">hub</span></div>
+                    <h3>200+ Integrations</h3>
+                    <p>Plug into Slack, Salesforce, Jira, GitHub, and 200 more tools your team already uses — no
+                        switching required.</p>
+                </div>
+                <div class="feat-card reveal" style="transition-delay:.40s">
+                    <div class="ficon"><span class="material-icons">support_agent</span></div>
+                    <h3>4-Hour Support SLA</h3>
+                    <p>Real experts, fast. Every request gets a human response within 4 hours — guaranteed, on every
+                        plan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ HOW IT WORKS ══ -->
+    <section class="how" id="how">
+        <div class="container">
+            <div class="section-hd reveal">
+                <div class="tag"><span class="material-icons">view_timeline</span> How It Works</div>
+                <h2>Up and running in minutes</h2>
+                <p class="section-sub">No lengthy setup. No IT tickets. Create your workspace, invite your team, and
+                    start shipping.</p>
+            </div>
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-n"><span class="material-icons">add_circle</span></div>
+                    <h3>Create Your Workspace</h3>
+                    <p>Sign up in 30 seconds. Your workspace is ready instantly — no configuration, no downloads, no
+                        waiting.</p>
+                </div>
+                <div class="step reveal" style="transition-delay:.15s">
+                    <div class="step-n"><span class="material-icons">person_add</span></div>
+                    <h3>Invite Your Team</h3>
+                    <p>Add colleagues by email. Set roles and permissions in one click. Everyone gets in immediately.
+                    </p>
+                </div>
+                <div class="step reveal" style="transition-delay:.30s">
+                    <div class="step-n"><span class="material-icons">rocket_launch</span></div>
+                    <h3>Ship Better Work</h3>
+                    <p>Plan, collaborate, track, and report — all in one place. Watch your team velocity soar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ TESTIMONIALS ══ -->
+    <section class="testi" id="testimonials">
+        <div class="container">
+            <div class="section-hd reveal">
+                <div class="tag"><span class="material-icons">star_rate</span> Customer Stories</div>
+                <h2>Loved by teams worldwide</h2>
+                <p class="section-sub">Don't take our word for it — here's what real teams have to say about Luminary.
+                </p>
+            </div>
+            <div class="testi-grid">
+                <div class="tcard reveal">
+                    <div class="tquote"><span class="material-icons">format_quote</span></div>
+                    <p class="ttext">Luminary cut our release cycle from 6 weeks to 2. The workflow engine is the most
+                        thoughtful product I've used in a decade of engineering leadership.</p>
+                    <div class="tauthor">
+                        <div class="tav">MH</div>
+                        <div>
+                            <div class="taname">Marcus Holt</div>
+                            <div class="tarole">Engineering Lead, Forma Labs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard reveal" style="transition-delay:.12s">
+                    <div class="tquote"><span class="material-icons">format_quote</span></div>
+                    <p class="ttext">We went from chaotic spreadsheets to a fully transparent operating system for our
+                        team. Luminary completely transformed how we work.</p>
+                    <div class="tauthor">
+                        <div class="tav" style="background:var(--teal-dark)">AM</div>
+                        <div>
+                            <div class="taname">Aisha Mbeki</div>
+                            <div class="tarole">CPO, Vanta Health</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tcard reveal" style="transition-delay:.24s">
+                    <div class="tquote"><span class="material-icons">format_quote</span></div>
+                    <p class="ttext">The analytics alone justify the subscription. Combined with incredible support,
+                        Luminary is the only platform our growth team will ever need.</p>
+                    <div class="tauthor">
+                        <div class="tav" style="background:#006269">LT</div>
+                        <div>
+                            <div class="taname">Linh Trần</div>
+                            <div class="tarole">Head of Growth, Meridian</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ PRICING ══ -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-hd reveal">
+                <div class="tag"><span class="material-icons">sell</span> Pricing</div>
+                <h2>Simple, transparent pricing</h2>
+                <p class="section-sub">Start free and scale as you grow. No surprise charges, no hidden fees — ever.</p>
+            </div>
+            <div class="price-grid">
+                <div class="pcard reveal">
+                    <div class="plan-nm">Free</div>
+                    <div class="plan-pr">$0 <span>/ month</span></div>
+                    <div class="plan-info">Perfect for individuals and small teams just getting started.</div>
+                    <div class="pdiv"></div>
+                    <ul class="plan-list">
+                        <li><span class="material-icons check-icon">check_circle</span> Up to 5 team members</li>
+                        <li><span class="material-icons check-icon">check_circle</span> 3 active projects</li>
+                        <li><span class="material-icons check-icon">check_circle</span> Basic analytics</li>
+                        <li><span class="material-icons check-icon">check_circle</span> 5 GB storage</li>
+                        <li class="dim"><span class="material-icons cross-icon">cancel</span> Custom integrations</li>
+                        <li class="dim"><span class="material-icons cross-icon">cancel</span> Priority support</li>
+                    </ul>
+                    <a href="signup.html" class="pbtn pbtn-out">
+                        <span class="material-icons">arrow_forward</span> Get Started Free
+                    </a>
+                </div>
+                <div class="pcard featured reveal" style="transition-delay:.1s">
+                    <div class="pop-badge">Most Popular</div>
+                    <div class="plan-nm">Pro</div>
+                    <div class="plan-pr">$19 <span>/ user / mo</span></div>
+                    <div class="plan-info">For growing teams that need more power and flexibility.</div>
+                    <div class="pdiv"></div>
+                    <ul class="plan-list">
+                        <li><span class="material-icons check-icon">check_circle</span> Unlimited team members</li>
+                        <li><span class="material-icons check-icon">check_circle</span> Unlimited projects</li>
+                        <li><span class="material-icons check-icon">check_circle</span> Advanced analytics</li>
+                        <li><span class="material-icons check-icon">check_circle</span> 50 GB storage</li>
+                        <li><span class="material-icons check-icon">check_circle</span> 50+ integrations</li>
+                        <li><span class="material-icons check-icon">check_circle</span> Priority support (4hr SLA)</li>
+                    </ul>
+                    <a href="signup.html" class="pbtn pbtn-main">
+                        <span class="material-icons">rocket_launch</span> Start Pro Trial
+                    </a>
+                </div>
+                <div class="pcard reveal" style="transition-delay:.2s">
+                    <div class="plan-nm">Enterprise</div>
+                    <div class="plan-pr">Custom</div>
+                    <div class="plan-info">Tailored solutions for large organizations with advanced needs.</div>
+                    <div class="pdiv"></div>
+                    <ul class="plan-list">
+                        <li><span class="material-icons check-icon">check_circle</span> Everything in Pro</li>
+                        <li><span class="material-icons check-icon">check_circle</span> Unlimited storage</li>
+                        <li><span class="material-icons check-icon">check_circle</span> SSO + SAML 2.0</li>
+                        <li><span class="material-icons check-icon">check_circle</span> Custom integrations</li>
+                        <li><span class="material-icons check-icon">check_circle</span> Dedicated success manager</li>
+                        <li><span class="material-icons check-icon">check_circle</span> 1-hour support SLA</li>
+                    </ul>
+                    <a href="#" class="pbtn pbtn-out">
+                        <span class="material-icons">mail</span> Contact Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ CTA ══ -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box reveal">
+                <div class="tag"><span class="material-icons">flag</span> Get Started Today</div>
+                <h2>Your team's best work starts here</h2>
+                <p>Join 40,000+ teams already using Luminary.<br />Free forever — upgrade when you're ready.</p>
+                <div class="cta-acts">
+                    <a href="signup.html" class="btn btn-white btn-lg">
+                        <span class="material-icons">person_add</span> Create Free Account
+                    </a>
+                    <a href="login.html" class="btn btn-white-outline btn-lg">
+                        <span class="material-icons">login</span> Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+        <div class="container">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="index.html" class="logo">
+                        <div class="logo-mark"><span class="material-icons">bolt</span></div>
+                        <div>
+                            Lumin<span class="logo-teal">ary</span>
+                        </div>
+                    </a>
+                    <p class="foot-tagline">The modern platform for teams that care about clarity, collaboration, and
+                        continuous growth.</p>
+                    <div class="foot-socials">
+                        <a href="#" class="foot-soc"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="foot-soc"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="foot-soc"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="foot-soc"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="foot-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Changelog</a></li>
+                        <li><a href="#">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="foot-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <p class="fcopy">© 2026 Luminary, Inc. All rights reserved.</p>
+                <div class="flegal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+
+</html>
