@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Luminary</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- ── Notification overlay ── -->
+    <div class="notif-overlay" id="notifOverlay" onclick="closeNotif()"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <!-- ═══════════════════════════════════════
+     NOTIFICATION PANEL
+═══════════════════════════════════════ -->
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-head">
+            <span class="notif-title">Notifications</span>
+            <button class="notif-close" onclick="closeNotif()">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div class="notif-list">
+            <!-- items injected by JS -->
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+     SHELL
+═══════════════════════════════════════ -->
+    <div class="shell">
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sb-top">
+                <div class="sb-logo" id="logo">
+                    <div class="sb-logo-mark"><span class="material-icons">bolt</span></div>
+                    <span class="sb-logo-text">Lumin<span>ary</span></span>
+                </div>
+                <button class="sb-toggle" onclick="toggleSidebar()" title="Collapse sidebar">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+            </div>
+
+            <nav class="sb-nav">
+                <div class="sb-section-label">Main</div>
+                <div class="sb-item active" onclick="setActive(this,'dashboard')">
+                    <span class="material-icons">dashboard</span>
+                    <span class="sb-item-label">Dashboard</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'analytics')">
+                    <span class="material-icons">insert_chart</span>
+                    <span class="sb-item-label">Analytics</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'projects')">
+                    <span class="material-icons">folder_open</span>
+                    <span class="sb-item-label">Projects</span>
+                    <span class="sb-badge">6</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'tasks')">
+                    <span class="material-icons">task_alt</span>
+                    <span class="sb-item-label">Tasks</span>
+                    <span class="sb-badge">12</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'calendar')">
+                    <span class="material-icons">calendar_month</span>
+                    <span class="sb-item-label">Calendar</span>
+                </div>
+
+                <div class="sb-section-label">Team</div>
+                <div class="sb-item" onclick="setActive(this,'members')">
+                    <span class="material-icons">group</span>
+                    <span class="sb-item-label">Members</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'messages')">
+                    <span class="material-icons">chat_bubble_outline</span>
+                    <span class="sb-item-label">Messages</span>
+                    <span class="sb-badge">3</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'integrations')">
+                    <span class="material-icons">hub</span>
+                    <span class="sb-item-label">Integrations</span>
+                </div>
+
+                <div class="sb-section-label">Account</div>
+                <div class="sb-item" onclick="setActive(this,'billing')">
+                    <span class="material-icons">credit_card</span>
+                    <span class="sb-item-label">Billing</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'settings')">
+                    <span class="material-icons">settings</span>
+                    <span class="sb-item-label">Settings</span>
+                </div>
+                <div class="sb-item" onclick="setActive(this,'help')">
+                    <span class="material-icons">help_outline</span>
+                    <span class="sb-item-label">Help &amp; Support</span>
+                </div>
+            </nav>
+
+            <div class="sb-bottom">
+                <div class="sb-user">
+                    <div class="sb-avatar">JD</div>
+                    <div class="sb-user-info">
+                        <div class="sb-user-name">Jane Doe</div>
+                        <div class="sb-user-role">Pro Plan · Admin</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ── MAIN ── -->
+        <div class="main" id="main">
+
+            <!-- Top bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <!-- Mobile sidebar toggle -->
+                    <button class="mob-sb-btn" onclick="openMobileSidebar()">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div>
+                        <div class="topbar-greeting">Good morning, <span id="greeting-name">Jane</span></div>
+                        <div class="topbar-date" id="topbar-date"></div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <span class="material-icons">search</span>
+                        <input type="text" placeholder="Search projects, tasks…" />
+                    </div>
+                    <button class="tb-icon-btn" title="Notifications" onclick="openNotif()">
+                        <span class="material-icons">notifications_none</span>
+                        <span class="notif-dot"></span>
+                    </button>
+                    <button class="tb-icon-btn" title="Quick Add">
+                        <span class="material-icons">add</span>
+                    </button>
+                    <div class="tb-avatar" title="Profile">JD</div>
+                </div>
+            </header>
+
+            <!-- ── CONTENT ── -->
+            <div class="content">
+
+                <!-- Page header -->
+                <div class="page-hd">
+                    <div>
+                        <h1 class="page-title">Overview</h1>
+                        <p class="page-sub">Here's what's happening across your workspace today.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-outline">
+                            <span class="material-icons">file_download</span> Export
+                        </button>
+                        <button class="btn btn-outline">
+                            <span class="material-icons">tune</span> Filters
+                        </button>
+                        <button class="btn btn-primary">
+                            <span class="material-icons">add</span> New Project
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── KPI CARDS ── -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-wrap"><span class="material-icons">trending_up</span></div>
+                            <span class="kpi-change up"><span class="material-icons">arrow_upward</span>18%</span>
+                        </div>
+                        <div class="kpi-label">Total Revenue</div>
+                        <div class="kpi-value">$182,490</div>
+                        <div class="kpi-sub">vs $154,600 last month</div>
+                    </div>
+                    <div class="kpi-card success">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-wrap success"><span class="material-icons">people</span></div>
+                            <span class="kpi-change up"><span class="material-icons">arrow_upward</span>11%</span>
+                        </div>
+                        <div class="kpi-label">Active Users</div>
+                        <div class="kpi-value">12,840</div>
+                        <div class="kpi-sub">Across 180+ countries</div>
+                    </div>
+                    <div class="kpi-card warn">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-wrap warn"><span class="material-icons">task_alt</span></div>
+                            <span class="kpi-change flat"><span class="material-icons">remove</span>0%</span>
+                        </div>
+                        <div class="kpi-label">Tasks Completed</div>
+                        <div class="kpi-value">94.7%</div>
+                        <div class="kpi-sub">238 of 252 tasks done</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <div class="kpi-icon-wrap"><span class="material-icons">folder_open</span></div>
+                            <span class="kpi-change down"><span class="material-icons">arrow_downward</span>2</span>
+                        </div>
+                        <div class="kpi-label">Active Projects</div>
+                        <div class="kpi-value">24</div>
+                        <div class="kpi-sub">6 due this week</div>
+                    </div>
+                </div>
+
+                <!-- ── MAIN GRID ── -->
+                <div class="main-grid">
+
+                    <!-- Revenue bar chart -->
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">
+                                <span class="material-icons">bar_chart</span> Revenue Overview
+                            </span>
+                            <div class="card-actions">
+                                <div class="tab-row">
+                                    <button class="tab active">Weekly</button>
+                                    <button class="tab">Monthly</button>
+                                    <button class="tab">Yearly</button>
+                                </div>
+                                <select class="mini-select" style="margin-left:0.5rem">
+                                    <option>2026</option>
+                                    <option>2025</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-dot" style="background:var(--teal)"></div> Revenue
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-dot" style="background:var(--teal-light)"></div> Target
+                                </div>
+                            </div>
+                            <div class="bar-chart" id="barChart"></div>
+                            <div class="chart-xaxis" id="barXAxis"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right side col -->
+                    <div style="display:flex;flex-direction:column;gap:1.4rem;">
+
+                        <!-- Traffic donut -->
+                        <div class="card">
+                            <div class="card-head">
+                                <span class="card-title"><span class="material-icons">donut_large</span> Traffic
+                                    Sources</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="donut-wrap">
+                                    <div class="donut">
+                                        <div class="donut-center">
+                                            <div class="donut-pct">38%</div>
+                                            <div class="donut-lbl">Organic</div>
+                                        </div>
+                                    </div>
+                                    <div class="donut-legend">
+                                        <div class="dl-item">
+                                            <div class="dl-dot" style="background:var(--teal)"></div>
+                                            <span class="dl-label">Organic</span>
+                                            <span class="dl-pct">38%</span>
+                                        </div>
+                                        <div class="dl-item">
+                                            <div class="dl-dot" style="background:var(--teal-dark)"></div>
+                                            <span class="dl-label">Paid</span>
+                                            <span class="dl-pct">24%</span>
+                                        </div>
+                                        <div class="dl-item">
+                                            <div class="dl-dot" style="background:#C8E7E9"></div>
+                                            <span class="dl-label">Referral</span>
+                                            <span class="dl-pct">16%</span>
+                                        </div>
+                                        <div class="dl-item">
+                                            <div class="dl-dot" style="background:#7aabb0"></div>
+                                            <span class="dl-label">Social</span>
+                                            <span class="dl-pct">22%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick stats -->
+                        <div class="card">
+                            <div class="card-head">
+                                <span class="card-title"><span class="material-icons">speed</span> Performance</span>
+                            </div>
+                            <div class="card-body" style="padding-top:0.5rem;padding-bottom:0.5rem;">
+                                <div class="quick-stat">
+                                    <div class="qs-icon" style="background:rgba(0,153,163,0.1)"><span
+                                            class="material-icons" style="color:var(--teal)">bolt</span></div>
+                                    <div style="flex:1">
+                                        <div class="qs-label">Avg. Response Time</div>
+                                        <div class="qs-bar">
+                                            <div class="qs-fill" style="width:82%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="qs-val">1.2s</div>
+                                </div>
+                                <div class="quick-stat">
+                                    <div class="qs-icon" style="background:#dcfce7"><span class="material-icons"
+                                            style="color:var(--success)">verified</span></div>
+                                    <div style="flex:1">
+                                        <div class="qs-label">Uptime</div>
+                                        <div class="qs-bar">
+                                            <div class="qs-fill" style="width:99%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="qs-val">99.9%</div>
+                                </div>
+                                <div class="quick-stat">
+                                    <div class="qs-icon" style="background:#fef3c7"><span class="material-icons"
+                                            style="color:var(--warn)">star_rate</span></div>
+                                    <div style="flex:1">
+                                        <div class="qs-label">NPS Score</div>
+                                        <div class="qs-bar">
+                                            <div class="qs-fill" style="width:92%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="qs-val">+72</div>
+                                </div>
+                                <div class="quick-stat">
+                                    <div class="qs-icon" style="background:#dbeafe"><span class="material-icons"
+                                            style="color:#2563eb">send</span></div>
+                                    <div style="flex:1">
+                                        <div class="qs-label">Email Open Rate</div>
+                                        <div class="qs-bar">
+                                            <div class="qs-fill" style="width:54%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="qs-val">54%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ── BOTTOM GRID ── -->
+                <div class="bottom-grid">
+
+                    <!-- Projects table -->
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title"><span class="material-icons">folder_open</span> Active
+                                Projects</span>
+                            <div class="card-actions">
+                                <button class="btn btn-ghost" style="padding:0.28rem 0.65rem;font-size:0.78rem">
+                                    <span class="material-icons" style="font-size:0.9rem">open_in_new</span> View all
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Project</th>
+                                        <th>Status</th>
+                                        <th>Progress</th>
+                                        <th>Due</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="projectsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Team members -->
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title"><span class="material-icons">group</span> Team Members</span>
+                            <button class="btn btn-ghost" style="padding:0.28rem 0.65rem;font-size:0.78rem">
+                                <span class="material-icons" style="font-size:0.9rem">person_add</span> Invite
+                            </button>
+                        </div>
+                        <div class="card-body" style="padding:0 0 0.5rem">
+                            <div class="member-list" id="memberList"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ── TASKS PANEL ── -->
+                <div class="tasks-panel">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title"><span class="material-icons">task_alt</span> My Tasks</span>
+                            <div class="card-actions">
+                                <div class="tab-row">
+                                    <button class="tab active" onclick="filterTasks('all',this)">All</button>
+                                    <button class="tab" onclick="filterTasks('high',this)">High Priority</button>
+                                    <button class="tab" onclick="filterTasks('pending',this)">Pending</button>
+                                </div>
+                                <button class="btn btn-primary"
+                                    style="padding:0.3rem 0.8rem;font-size:0.78rem;margin-left:0.5rem"
+                                    onclick="addTask()">
+                                    <span class="material-icons" style="font-size:0.88rem">add</span> Add Task
+                                </button>
+                            </div>
+                        </div>
+                        <div class="task-list" id="taskList"></div>
+                    </div>
+                </div>
+
+                <!-- ── ACTIVITY FEED ── -->
+                <div class="card">
+                    <div class="card-head">
+                        <span class="card-title"><span class="material-icons">timeline</span> Recent Activity</span>
+                        <button class="btn btn-ghost" style="padding:0.28rem 0.65rem;font-size:0.78rem">Clear
+                            all</button>
+                    </div>
+                    <div class="card-body" style="padding:0">
+                        <div class="activity-list" id="activityList"></div>
+                    </div>
+                </div>
+
+            </div><!-- /content -->
+        </div><!-- /main -->
+    </div><!-- /shell -->
+
+    <!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>
