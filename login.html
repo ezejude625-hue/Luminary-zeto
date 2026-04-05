@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Luminary</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav id="mainNav">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-mark"><span class="material-icons">bolt</span></div>
+                <div>
+                    Lumin<span class="logo-teal">ary</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#how">How It Works</a></li>
+                <li><a href="index.html#pricing">Pricing</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-ghost btn-sm">
+                    <span class="material-icons">login</span> Log In
+                </a>
+                <a href="signup.html" class="btn btn-primary btn-sm">
+                    <span class="material-icons">person_add</span> Sign Up
+                </a>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html#features" class="mob-link"><span class="material-icons">widgets</span>Features</a>
+            </li>
+            <li><a href="index.html#how" class="mob-link"><span class="material-icons">view_timeline</span>How It
+                    Works</a></li>
+            <li><a href="index.html#pricing" class="mob-link"><span class="material-icons">sell</span>Pricing</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="login.html" class="btn btn-ghost"><span class="material-icons">login</span> Log In</a>
+            <a href="signup.html" class="btn btn-primary"><span class="material-icons">person_add</span> Sign Up
+                Free</a>
+        </div>
+    </div>
+
+    <!-- PAGE -->
+    <div class="page-wrap">
+
+        <!-- LEFT BRAND -->
+        <div class="panel-l">
+            <a href="index.html" class="p-logo">
+                <div class="p-logo-mark"><span class="material-icons">bolt</span></div>
+                <div>
+                    Lumin<span class="lt">ary</span>
+                </div>
+            </a>
+            <div class="p-mid">
+                <h2 class="p-headline">Welcome<br /><em>back.</em><br />We missed you.</h2>
+                <p class="p-sub">Your work is waiting. Sign in and pick up right where you left off — everything is
+                    exactly as you left it.</p>
+            </div>
+            <div class="p-metrics">
+                <div class="pm">
+                    <div class="pm-num">40k+</div>
+                    <div class="pm-label">Teams</div>
+                </div>
+                <div class="pm">
+                    <div class="pm-num">180+</div>
+                    <div class="pm-label">Countries</div>
+                </div>
+                <div class="pm">
+                    <div class="pm-num">4.9</div>
+                    <div class="pm-label">Rating</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="panel-r">
+            <div class="form-wrap">
+                <div class="form-tag"><span class="material-icons">login</span> Sign In</div>
+                <h1 class="form-title">Good to<br /><em>see you</em></h1>
+                <p class="form-sub">No account yet? <a href="signup.html">Create one free &rarr;</a></p>
+
+                <div class="social-row">
+                    <a href="#" class="soc-btn">
+                        <i class="fa-brands fa-google"></i> Google
+                    </a>
+                    <a href="#" class="soc-btn">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </div>
+
+                <div class="divider"><span>or continue with email</span></div>
+
+                <div class="alert alert-success" id="successAlert">
+                    <span class="material-icons">check_circle</span>
+                    Signed in successfully! Redirecting to the Homepage…
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="field">
+                        <div class="field-label">
+                            <span class="material-icons">mail</span> Email Address
+                        </div>
+                        <div style="position:relative">
+                            <span class="field-icon"><span class="material-icons">mail_outline</span></span>
+                            <input type="email" id="email" placeholder="you@company.com" required
+                                autocomplete="email" />
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-label">
+                            <span class="material-icons">lock</span> Password
+                        </div>
+                        <div class="pass-wrap" style="position:relative">
+                            <span class="field-icon"><span class="material-icons">lock_outline</span></span>
+                            <input type="password" id="password" placeholder="Enter your password" required
+                                autocomplete="current-password" />
+                            <button type="button" class="pass-toggle" onclick="togglePass('password','visibilityIcon')">
+                                <span class="material-icons" id="visibilityIcon">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <label class="cb-wrap">
+                            <input type="checkbox" id="remember" />
+                            <span class="cb-label">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot">
+                            <span class="material-icons">help_outline</span> Forgot password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="loginBtn">
+                        <span class="material-icons">login</span>
+                        <span id="loginBtnText">Sign In to Luminary</span>
+                    </button>
+                </form>
+
+                <p class="switch-link">New to Luminary? <a href="signup.html">Create your free account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>
